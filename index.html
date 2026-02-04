@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>ΨΗΦΙΑΚΑ ΕΡΓΑΛΕΙΑ</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <!-- Βιβλιοθήκες (Bootstrap & MathJax) -->
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  
+  <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});
+  </script>
+  <script type="text/javascript" src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+  <script src="https://cdn.geogebra.org/apps/deployggb.js"></script>
+
+  <!-- CSS Styles -->
+  <style>
+    body {
+        /* Απαλό ντεγκραντέ φόντο (γαλάζιο προς γκρι) */
+        background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+        background-attachment: fixed; /* Το φόντο μένει σταθερό στο scroll */
+        min-height: 100vh; /* Γεμίζει όλη την οθόνη κάθετα */
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        padding-top: 20px;
+    }
+
+    .quiz-container {
+        max-width: 800px;
+        margin: 0 auto 40px auto; /* Κεντράρισμα */
+        background: #ffffff; /* Λευκό πλαίσιο για καθαρή ανάγνωση */
+        padding: 40px;
+        border-radius: 12px; /* Πιο στρογγυλεμένες γωνίες */
+        /* Πιο έντονη σκιά για να ξεχωρίζει από το φόντο */
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
+    }
+
+    h2 { 
+        color: #2c3e50; 
+        margin-bottom: 30px; 
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    
+    h4 { line-height: 1.6; margin-bottom: 25px; font-size: 1.8rem; }
+    h3 { color: #555; font-size: 1.6rem; margin-top: 30px; }
+
+    /* Στυλ για κάθε επιλογή απάντησης */
+    .option-block {
+        padding: 12px 20px;
+        margin-bottom: 12px;
+        border: 1px solid #e1e1e1;
+        border-radius: 8px;
+        background-color: #fafafa; /* Πολύ απαλό γκρι μέσα στα κουτάκια */
+        transition: all 0.2s ease-in-out;
+        cursor: pointer;
+    }
+    
+    .option-block:hover {
+        background-color: #e8f0fe; /* Χρώμα όταν περνάει το ποντίκι */
+        border-color: #4a90e2;
+    }
+    
+    /* Στυλ για τα labels και inputs */
+    label {
+        font-weight: normal;
+        margin-bottom: 0;
+        cursor: pointer;
+        width: 100%;
+        font-size: 1.8rem;
+        color: #333;
+    }
+    
+    input[type='radio'] {
+        transform: scale(1.4);
+        margin-right: 15px;
+        vertical-align: text-bottom;
+    }
+
+    /* Κουμπί Υποβολής */
+    .submit-btn {
+        margin-top: 30px;
+        width: 180px;
+        height: 50px;
+        border: none;
+        border-radius: 25px; /* Οβάλ κουμπί */
+        background-color: #337ab7; 
+        color: white;
+        font-size: 1.4em;
+        font-weight: bold;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        transition: transform 0.1s, background 0.3s;
+    }
+    .submit-btn:hover {
+        background-color: #286090;
+        transform: translateY(-2px); /* Ελαφριά κίνηση προς τα πάνω */
+    }
+    .submit-btn:active {
+        transform: translateY(0);
+    }
+    
+    /* Μήνυμα αποτελέσματος */
+    .result-msg {
+        font-weight: bold;
+        margin-left: 10px;
+        font-size: 1.6rem;
+        display: block;
+        margin-top: 5px;
+    }
+    
+    #showanswer1 {
+        display: block;
+        margin-top: 25px;
+        text-align: center;
+        font-size: 1.6rem;
+        cursor: pointer;
+        color: #337ab7;
+        text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container-fluid"> 
+    <div class="quiz-container">
+        <h2 align="center">ΤΟ ΚΡΙΣΙΜΟ ΕΡΩΤΗΜΑ</h2>
+        <hr style="border-top: 2px solid #eee;">
+        
+        <h4>
+            <b><span style="color: #d9534f;">Τα ψηφιακά εργαλεία βοηθούν στη βελτίωση της μαθηματικής εκπαίδευσης;</span></b>
+        </h4>
+        <h3>Επίλεξε τη σωστή απάντηση:</h3>
+        
+        <br>
+
+        <!-- Επιλογή 1 -->
+        <div id='block-11' class="option-block">
+            <label for='option-11'>
+                <input type='radio' name='option' value='6/24' id='option-11' />
+                Πολύ
+            </label>
+            <span id='result-11' class="result-msg"></span>
+        </div>
+
+        <!-- Επιλογή 2 -->
+        <div id='block-12' class="option-block">
+            <label for='option-12'>
+                <input type='radio' name='option' value='6' id='option-12' />
+                Αρκετά
+            </label>
+            <span id='result-12' class="result-msg"></span>
+        </div>
+
+        <!-- Επιλογή 3 -->
+        <div id='block-13' class="option-block">
+            <label for='option-13'>
+                <input type='radio' name='option' value='1/3' id='option-13' />
+                Ελάχιστα
+            </label>
+            <span id='result-13' class="result-msg"></span>
+        </div>
+
+        <!-- Επιλογή 4 -->
+        <div id='block-14' class="option-block">
+            <label for='option-14'>
+                <input type='radio' name='option' value='6' id='option-14' />
+                Καθόλου
+            </label>
+            <span id='result-14' class="result-msg"></span>
+        </div>
+
+        <!-- Επιλογή 5 -->
+        <div id='block-15' class="option-block">
+            <label for='option-15'>
+                <input type='radio' name='option' value='1/6' id='option-15' />
+                Τίποτα από αυτά
+            </label>
+            <span id='result-15' class="result-msg"></span>
+        </div>
+
+        <div style="text-align: center;">
+            <button type='button' onclick='displayAnswer1()' class="submit-btn">Υποβολή</button>
+        </div>
+
+        <div id='showanswer1'></div>
+    </div>
+</div>
+
+<script>
+  function displayAnswer1() {
+    // Reset borders
+    var blocks = document.getElementsByClassName('option-block');
+    for(var i=0; i<blocks.length; i++) {
+        blocks[i].style.border = '1px solid #e1e1e1';
+        blocks[i].style.backgroundColor = '#fafafa';
+    }
+    // Reset text
+    var results = document.getElementsByClassName('result-msg');
+    for(var i=0; i<results.length; i++) {
+        results[i].innerHTML = '';
+    }
+
+    if (document.getElementById('option-15').checked) {
+      document.getElementById('block-15').style.border = '2px solid #5cb85c'; // Bootstrap Success Color
+      document.getElementById('block-15').style.backgroundColor = '#dff0d8'; // Light Green bg
+      document.getElementById('result-15').style.color = '#3c763d';
+      document.getElementById('result-15').innerHTML = 'Σωστό! Η ερώτηση δεν έχει νόημα. Σημασία έχουν κυρίως οι δραστηριότητες με τις οποίες εμπλέκεται ο χρήστης.'
+      showCorrectAnswer1()
+    }
+    else if (document.getElementById('option-12').checked) {
+      document.getElementById('block-12').style.border = '2px solid #d9534f'; // Bootstrap Danger Color
+      document.getElementById('block-12').style.backgroundColor = '#f2dede'; // Light Red bg
+      document.getElementById('result-12').style.color = '#a94442';
+      document.getElementById('result-12').innerHTML = 'Λάθος!'
+      showCorrectAnswer1()
+    }
+    else if (document.getElementById('option-13').checked) {
+      document.getElementById('block-13').style.border = '2px solid #d9534f';
+      document.getElementById('block-13').style.backgroundColor = '#f2dede';
+      document.getElementById('result-13').style.color = '#a94442';
+      document.getElementById('result-13').innerHTML = 'Λάθος!'
+    }
+    else if (document.getElementById('option-14').checked) {
+      document.getElementById('block-14').style.border = '2px solid #d9534f';
+      document.getElementById('block-14').style.backgroundColor = '#f2dede';
+      document.getElementById('result-14').style.color = '#a94442';
+      document.getElementById('result-14').innerHTML = 'Λάθος!'
+      showCorrectAnswer1()
+    }
+    else if (document.getElementById('option-11').checked) {
+      document.getElementById('block-11').style.border = '2px solid #d9534f';
+      document.getElementById('block-11').style.backgroundColor = '#f2dede';
+      document.getElementById('result-11').style.color = '#a94442';
+      document.getElementById('result-11').innerHTML = 'Λάθος!'
+      showCorrectAnswer1()
+    }
+  }
+
+  let showCorrectAnswer = true;
+  
+  function showCorrectAnswer1() {
+      if (showCorrectAnswer) {
+        showCorrectAnswer = false;
+        let showAnswerBtn = document.createElement('p')
+        showAnswerBtn.innerHTML = 'Δείξε τη σωστή απάντηση'
+        
+        document.getElementById('showanswer1').appendChild(showAnswerBtn)
+        
+        showAnswerBtn.addEventListener('click', () => {
+          // Reset other borders
+          var blocks = document.getElementsByClassName('option-block');
+          for(var i=0; i<blocks.length; i++) { 
+              blocks[i].style.border = '1px solid #e1e1e1'; 
+              blocks[i].style.backgroundColor = '#fafafa';
+          }
+          
+          let correctBlock = document.getElementById('block-15');
+          correctBlock.style.border = '2px solid #5cb85c';
+          correctBlock.style.backgroundColor = '#dff0d8';
+          
+          document.getElementById('result-15').style.color = '#3c763d';
+          document.getElementById('result-15').innerHTML = 'Σωστό! Πολύ καλά.'
+          
+          // Remove the link after clicking
+          document.getElementById('showanswer1').removeChild(showAnswerBtn)
+        })
+      }
+  }
+</script>
+
+</body>
+</html>
